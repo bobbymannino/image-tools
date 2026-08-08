@@ -16,6 +16,11 @@ pub use utils::is_image_file;
 /// * `width` - The width of the crop
 /// * `height` - The height of the crop
 ///
+/// # Errors
+///
+/// * `image` - The image cannot be decoded
+/// * `x`, `y`, `width`, `height` - The crop area falls outside the image or has zero size
+///
 /// # Returns
 ///
 /// The cropped image bytes, encoded in the same format as the input,

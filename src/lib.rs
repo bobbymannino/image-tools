@@ -16,7 +16,9 @@ pub use utils::is_image_file;
 /// * `width` - The width of the crop
 /// * `height` - The height of the crop
 ///
-/// Returns the cropped image bytes, encoded in the same format as the input,
+/// # Returns
+///
+/// The cropped image bytes, encoded in the same format as the input,
 /// or throws a JS error with the failure reason.
 #[wasm_bindgen(js_name = crop)]
 pub fn crop_wasm(image: &[u8], x: u32, y: u32, width: u32, height: u32) -> Result<Vec<u8>, JsError> {

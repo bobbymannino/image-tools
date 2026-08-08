@@ -1,4 +1,4 @@
-# image-tools
+# Image Tools
 
 A small Rust image manipulation library that also compiles to WebAssembly.
 

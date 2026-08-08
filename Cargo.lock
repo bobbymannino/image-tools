@@ -60,14 +60,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "cropper"
-version = "0.1.0"
-dependencies = [
- "image",
- "wasm-bindgen",
-]
-
-[[package]]
 name = "fdeflate"
 version = "0.3.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -111,6 +103,14 @@ dependencies = [
  "png",
  "zune-core",
  "zune-jpeg",
+]
+
+[[package]]
+name = "image-tools"
+version = "0.1.0"
+dependencies = [
+ "image",
+ "wasm-bindgen",
 ]
 
 [[package]]

@@ -35,7 +35,12 @@ pub fn crop_wasm(image: &[u8], x: u32, y: u32, width: u32, height: u32) -> Resul
 /// # Arguments
 ///
 /// * `image_path` - The file name or path to check
+///
+/// # Returns
+///
+/// A boolean indicating whether the file has a valid image extension.
 #[wasm_bindgen(js_name = isImageFile)]
+#[must_use = "use the result"]
 pub fn is_image_file_wasm(image_path: &str) -> bool {
     utils::is_image_file(image_path)
 }

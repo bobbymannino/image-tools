@@ -1,4 +1,5 @@
 /// Check if a file has a valid image extension.
+#[must_use = "use the result"]
 pub fn is_image_file(image_path: &str) -> bool {
     let Some(index) = image_path.rfind('.') else {
         return false;
@@ -21,5 +22,7 @@ mod tests {
         assert!(!is_image_file("image.svg"));
         assert!(!is_image_file("image.jpegg"));
         assert!(!is_image_file("image.txt"));
+        assert!(!is_image_file("image.avif"));
+        assert!(!is_image_file("image.webp"));
     }
 }

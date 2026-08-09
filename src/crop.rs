@@ -12,6 +12,11 @@ use image::{ImageFormat, ImageReader};
 /// * `width` - The width of the crop
 /// * `height` - The height of the crop
 ///
+/// # Errors
+///
+/// Returns an error if the image could not be decoded, the crop area falls
+/// outside the image, or the result could not be encoded.
+///
 /// # Returns
 ///
 /// A byte array of the cropped image, encoded in the same format as the input,
@@ -63,10 +68,15 @@ mod tests {
     fn test_image(format: ImageFormat) -> Vec<u8> {
         let mut img = RgbaImage::new(10, 10);
         for (x, y, pixel) in img.enumerate_pixels_mut() {
-            *pixel = Rgba([x as u8 * 25, y as u8 * 25, 0, 255]);
+            #[allow(clippy::unwrap_used)]
+            let x = u8::try_from(x).unwrap();
+            #[allow(clippy::unwrap_used)]
+            let y = u8::try_from(y).unwrap();
+            *pixel = Rgba([x * 25, y * 25, 0, 255]);
         }
 
         let mut out = Cursor::new(Vec::new());
+        #[allow(clippy::unwrap_used)]
         DynamicImage::ImageRgba8(img).write_to(&mut out, format).unwrap();
         out.into_inner()
     }
@@ -74,11 +84,14 @@ mod tests {
     #[test]
     fn test_crop_dimensions_and_format() {
         for format in [ImageFormat::Png, ImageFormat::Gif, ImageFormat::Bmp] {
+            #[allow(clippy::unwrap_used)]
             let bytes = crop(&test_image(format), 2, 3, 4, 5).unwrap();
 
+            #[allow(clippy::unwrap_used)]
             let reader = ImageReader::new(Cursor::new(&bytes)).with_guessed_format().unwrap();
             assert_eq!(reader.format(), Some(format));
 
+            #[allow(clippy::unwrap_used)]
             let img = reader.decode().unwrap();
             assert_eq!((img.width(), img.height()), (4, 5));
         }
@@ -86,7 +99,9 @@ mod tests {
 
     #[test]
     fn test_crop_pixels() {
+        #[allow(clippy::unwrap_used)]
         let bytes = crop(&test_image(ImageFormat::Png), 2, 3, 4, 5).unwrap();
+        #[allow(clippy::unwrap_used)]
         let img = image::load_from_memory(&bytes).unwrap().to_rgba8();
 
         assert_eq!(*img.get_pixel(0, 0), Rgba([50, 75, 0, 255]));

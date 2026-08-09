@@ -22,11 +22,7 @@ fn main() -> Result<(), String> {
         }
     }
 
-    let parse = |name: &str, value: &String| {
-        value
-            .parse::<u32>()
-            .map_err(|e| format!("Could not parse {name} `{value}`: {e}"))
-    };
+    let parse = |name: &str, value: &String| value.parse::<u32>().map_err(|e| format!("Could not parse {name} `{value}`: {e}"));
 
     let bytes = fs::read(input).map_err(|e| format!("Could not read {input}: {e}"))?;
     let cropped = crop_image(

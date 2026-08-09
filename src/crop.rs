@@ -25,12 +25,8 @@ pub fn crop(image: &[u8], x: u32, y: u32, width: u32, height: u32) -> Result<Vec
     let reader = ImageReader::new(Cursor::new(image))
         .with_guessed_format()
         .map_err(|e| format!("Could not read image: {e}"))?;
-    let format = reader
-        .format()
-        .ok_or_else(|| "Unrecognised image format".to_string())?;
-    let img = reader
-        .decode()
-        .map_err(|e| format!("Could not decode image: {e}"))?;
+    let format = reader.format().ok_or_else(|| "Unrecognised image format".to_string())?;
+    let img = reader.decode().map_err(|e| format!("Could not decode image: {e}"))?;
 
     let right = x.checked_add(width);
     let bottom = y.checked_add(height);
@@ -71,9 +67,7 @@ mod tests {
         }
 
         let mut out = Cursor::new(Vec::new());
-        DynamicImage::ImageRgba8(img)
-            .write_to(&mut out, format)
-            .unwrap();
+        DynamicImage::ImageRgba8(img).write_to(&mut out, format).unwrap();
         out.into_inner()
     }
 
@@ -82,9 +76,7 @@ mod tests {
         for format in [ImageFormat::Png, ImageFormat::Gif, ImageFormat::Bmp] {
             let bytes = crop(&test_image(format), 2, 3, 4, 5).unwrap();
 
-            let reader = ImageReader::new(Cursor::new(&bytes))
-                .with_guessed_format()
-                .unwrap();
+            let reader = ImageReader::new(Cursor::new(&bytes)).with_guessed_format().unwrap();
             assert_eq!(reader.format(), Some(format));
 
             let img = reader.decode().unwrap();

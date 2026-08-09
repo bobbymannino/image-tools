@@ -1,7 +1,7 @@
 [package]
 name = "image-tools"
 description = "A small set of image manipulation tools"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 repository = "https://github.com/bobbymannino/image-tools"
 license = "MIT"
